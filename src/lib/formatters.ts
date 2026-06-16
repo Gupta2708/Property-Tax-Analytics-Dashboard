@@ -1,12 +1,12 @@
-export const formatINR = (value: number, maximumFractionDigits = 0) =>
+export const formatINR = (value: number) =>
   new Intl.NumberFormat("en-IN", {
     style: "currency",
     currency: "INR",
-    maximumFractionDigits,
-  }).format(value);
+    maximumFractionDigits: 0,
+  }).format(Math.round(value));
 
 export const formatNumber = (value: number) =>
-  new Intl.NumberFormat("en-IN").format(value);
+  new Intl.NumberFormat("en-IN").format(Math.round(value));
 
 export const formatPercent = (value: number, digits = 2) =>
   `${new Intl.NumberFormat("en-IN", {

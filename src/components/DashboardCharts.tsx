@@ -31,7 +31,7 @@ export function DashboardCharts({ properties, citySummaries, tenant }: Props) {
   return (
     <section className="grid gap-5 lg:grid-cols-2">
       <ChartCard title="Total Collection by City" subtitle="All 10 tenants shown side by side for comparison." icon={BarChart3}>
-        <CollectionBarChart data={citySummaries} />
+        <CollectionBarChart data={citySummaries} tenant={tenant} />
       </ChartCard>
       <ChartCard title="Approval Pipeline by City" subtitle="Approved, rejected, and pending record counts across tenants." icon={Columns3}>
         <StatusGroupedChart data={properties} />

@@ -93,7 +93,7 @@ export function PropertyTable({ data, tenant }: Props) {
                     <td className="px-4 py-3">
                       <span className={`rounded-full px-3 py-1 text-xs font-bold ${statusClasses[item.status]}`}>{item.status}</span>
                     </td>
-                    <td className="px-4 py-3 text-right font-semibold text-slate-900">{formatINR(item.collection_inr, 2)}</td>
+                    <td className="px-4 py-3 text-right font-semibold text-slate-900">{formatINR(item.collection_inr)}</td>
                     <td className="px-4 py-3 text-slate-700">{new Date(item.registration_date).toLocaleDateString("en-IN")}</td>
                   </tr>
                 ))}

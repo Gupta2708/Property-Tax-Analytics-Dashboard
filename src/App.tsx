@@ -32,6 +32,7 @@ export default function App() {
   const topCollectionCity = useMemo(() => getTopCollectionCity(properties), []);
   const mostPendingCity = useMemo(() => getMostPendingCity(properties), []);
   const approvalRate = useMemo(() => getApprovalRate(properties, tenant), [tenant]);
+  const rejectionRate = useMemo(() => (filteredProperties.length ? (kpis.rejected / filteredProperties.length) * 100 : 0), [filteredProperties.length, kpis.rejected]);
   const collectionEfficiency = useMemo(() => getCollectionEfficiency(properties, tenant), [tenant]);
 
   return (
@@ -60,7 +61,7 @@ export default function App() {
             value={kpis.rejected}
             icon={XCircle}
             tone="bg-rose-100 text-rose-700"
-            detail={`${formatNumber(filteredProperties.length - kpis.rejected)} not rejected`}
+            detail={`${formatPercent(rejectionRate)} rejection rate`}
           />
           <KpiCard
             title="Total Collection"
@@ -82,7 +83,7 @@ export default function App() {
           <InsightCard
             title="Pending pressure"
             value={`${mostPendingCity.city} ${formatNumber(mostPendingCity.pending)}`}
-            description="City with the largest count of pending property records."
+            description="Across all tenants, this city has the largest count of pending property records."
             icon={Clock3}
           />
           <InsightCard

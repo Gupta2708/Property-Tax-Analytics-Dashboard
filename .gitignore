@@ -1,6 +1,7 @@
 node_modules
 dist
 .env
+vite-dev.err
+vite-dev.log
 .DS_Store
 *.local
-.env.example

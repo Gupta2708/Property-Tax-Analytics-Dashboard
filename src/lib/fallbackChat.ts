@@ -23,7 +23,7 @@ export function getFallbackAnswer(question: string, data: PropertyRecord[]) {
   const city = findCity(q, cities);
 
   if (q.includes("highest") && q.includes("collection")) {
-    return `${topCity.city} has the highest total collection at ${formatINR(topCity.collection, 2)}.`;
+    return `${topCity.city} has the highest total collection at ${formatINR(topCity.collection)}.`;
   }
 
   if (q.includes("most pending")) {
@@ -53,7 +53,7 @@ export function getFallbackAnswer(question: string, data: PropertyRecord[]) {
   }
 
   if (city && q.includes("collection")) {
-    return `${city.city}'s total collection is ${formatINR(city.collection, 2)}.`;
+    return `${city.city}'s total collection is ${formatINR(city.collection)}.`;
   }
 
   if (city && (q.includes("registration") || q.includes("properties") || q.includes("count"))) {
@@ -67,7 +67,7 @@ export function getFallbackAnswer(question: string, data: PropertyRecord[]) {
 
   if (q.includes("total") && q.includes("collection")) {
     const total = cities.reduce((sum, item) => sum + item.collection, 0);
-    return `Total collection across all cities is ${formatINR(total, 2)}.`;
+    return `Total collection across all cities is ${formatINR(total)}.`;
   }
 
   if (q.includes("how many") && (q.includes("city") || q.includes("cities") || q.includes("tenant"))) {

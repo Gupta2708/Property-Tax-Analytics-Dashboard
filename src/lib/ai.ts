@@ -1,5 +1,6 @@
 import { buildAiSummary } from "./analytics";
 import { getFallbackAnswer } from "./fallbackChat";
+import { formatINR, formatNumber, formatPercent } from "./formatters";
 import type { PropertyRecord } from "../types/property";
 
 type GeminiPart = { text?: string };
@@ -15,6 +16,53 @@ const GEMINI_MODELS = ["gemini-2.0-flash", "gemini-flash-latest", "gemini-2.5-fl
 
 export const hasGeminiKey = () => Boolean(getGeminiApiKey());
 
+const roundPercent = (value: number) => Number(value.toFixed(2));
+
+function buildFormattedAiSummary(data: PropertyRecord[]) {
+  const summary = buildAiSummary(data);
+
+  return {
+    scope: summary.scope,
+    totalRecords: formatNumber(summary.totalRecords),
+    globalTotals: {
+      statusCounts: {
+        Approved: formatNumber(summary.globalTotals.statusCounts.Approved),
+        Rejected: formatNumber(summary.globalTotals.statusCounts.Rejected),
+        Pending: formatNumber(summary.globalTotals.statusCounts.Pending),
+      },
+      annualTax: formatINR(summary.globalTotals.annualTax),
+      collection: formatINR(summary.globalTotals.collection),
+      collectionEfficiency: formatPercent(roundPercent(summary.globalTotals.collectionEfficiency)),
+    },
+    cities: summary.cities.map((city) => ({
+      city: city.city,
+      registrations: formatNumber(city.registrations),
+      approved: formatNumber(city.approved),
+      rejected: formatNumber(city.rejected),
+      pending: formatNumber(city.pending),
+      annualTax: formatINR(city.annualTax),
+      collection: formatINR(city.collection),
+      approvalRate: formatPercent(roundPercent(city.approvalRate)),
+      collectionEfficiency: formatPercent(roundPercent(city.collectionEfficiency)),
+    })),
+    topCollectorCity: {
+      city: summary.topCollectorCity.city,
+      registrations: formatNumber(summary.topCollectorCity.registrations),
+      collection: formatINR(summary.topCollectorCity.collection),
+      approvalRate: formatPercent(roundPercent(summary.topCollectorCity.approvalRate)),
+    },
+    mostPendingCity: {
+      city: summary.mostPendingCity.city,
+      pending: formatNumber(summary.mostPendingCity.pending),
+      registrations: formatNumber(summary.mostPendingCity.registrations),
+    },
+    propertyTypeDistributionAllCities: summary.propertyTypeDistributionAllCities.map((item) => ({
+      name: item.name,
+      value: formatNumber(item.value),
+    })),
+  };
+}
+
 export async function askGemini(question: string, data: PropertyRecord[]) {
   const apiKey = getGeminiApiKey();
   if (!apiKey) return getFallbackAnswer(question, data);
@@ -27,7 +75,7 @@ When relevant, show simple comparison logic.
 If the question cannot be answered from the summary, say so.
 
 Analytics summary:
-${JSON.stringify(buildAiSummary(data), null, 2)}
+${JSON.stringify(buildFormattedAiSummary(data), null, 2)}
 
 User question:
 ${question}
